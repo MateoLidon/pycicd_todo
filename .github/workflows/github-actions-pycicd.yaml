@@ -1,0 +1,18 @@
+nombre : GitHub Actions para pycicd
+ nombre-de-ejecución : ${{ github.actor }} está probando GitHub Actions 🚀
+ en : [push]
+ trabajos :
+   Explore-GitHub-Actions :
+     se ejecuta en : ubuntu-latest
+     pasos :
+      - run : echo "🎉 El trabajo se activó automáticamente mediante un evento ${{ github.event_name }}." 
+      - run : echo "🐧 ¡Este trabajo ahora se está ejecutando en un servidor ${{ runner.os }} alojado por GitHub!" 
+      - run : echo "🔎 El nombre de tu rama es ${{ github.ref }} y tu repositorio es ${{ github.repository }}." 
+      - name : Consulta el código del repositorio
+         uses : actions/checkout@v5
+      - run : echo "💡 El repositorio ${{ github.repository }} ha sido clonado en el ejecutor." 
+      - run : echo "🖥️ El flujo de trabajo ahora está listo para probar su código en el ejecutor." 
+      - name : Lista de archivos en el repositorio
+         run : |
+           ls ${{ github.workspace }} 
+      - run : echo "🍏 El estado de este trabajo es ${{ job.status }}."
